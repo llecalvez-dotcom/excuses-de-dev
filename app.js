@@ -39,3 +39,17 @@ function afficherExcuse() {
 
 document.querySelector("#nouvelle").addEventListener("click", afficherExcuse);
 afficherExcuse();
+
+const boutonCopier = document.querySelector("#copier");
+
+boutonCopier.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(zoneExcuse.textContent);
+    boutonCopier.textContent = "Copié !";
+  } catch {
+    boutonCopier.textContent = "Copie impossible";
+  }
+  setTimeout(() => {
+    boutonCopier.textContent = "Copier";
+  }, 1500);
+});
